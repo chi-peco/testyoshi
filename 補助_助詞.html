@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JLPT N5 — 補助資料 助詞</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --black: #111111; --gray: #666666; --lgray: #999999;
+  --border: #cccccc; --red: #cc0000; --bg: #f5f5f5; --white: #ffffff;
+  --yellow: #fffde7;
+}
+body { font-family: Arial, sans-serif; font-size: 15px; color: var(--black); background: var(--bg); padding-bottom: 60px; line-height: 1.6; }
+nav { position: sticky; top: 0; background: var(--white); border-bottom: 2px solid var(--black); padding: 8px 20px; display: flex; flex-wrap: wrap; gap: 6px; z-index: 100; }
+nav a { font-size: 12px; color: var(--gray); text-decoration: none; padding: 3px 10px; border: 1px solid var(--border); border-radius: 3px; white-space: nowrap; }
+nav a:hover { background: var(--black); color: var(--white); }
+.page { max-width: 820px; margin: 0 auto; padding: 0 20px; }
+.title-bar { background: var(--white); border-bottom: 3px solid var(--black); padding: 20px 20px 14px; }
+.title-bar h1 { font-size: 26px; font-weight: 900; }
+.title-bar h1 span { font-size: 18px; font-weight: 400; color: var(--gray); margin-left: 8px; }
+.title-bar .sub { font-size: 14px; color: var(--black); font-weight: 700; margin-top: 4px; }
+.title-bar .toc { font-size: 13px; color: var(--gray); margin-top: 4px; }
+.section { background: var(--white); border: 1px solid var(--border); border-radius: 4px; margin: 20px 0; overflow: hidden; }
+.section-header { border-top: 3px solid var(--black); border-bottom: 3px solid var(--black); padding: 10px 20px; font-size: 17px; font-weight: 700; }
+.section-header .ja { font-size: 13px; color: var(--gray); font-weight: 400; margin-left: 8px; }
+.section-body { padding: 20px; }
+h2 { font-size: 16px; font-weight: 700; margin: 18px 0 8px; }
+h2 .ja { font-size: 12px; color: var(--gray); font-weight: 400; margin-left: 6px; }
+h3 { font-size: 14px; font-weight: 700; color: var(--gray); margin: 16px 0 6px; border-left: 3px solid var(--black); padding-left: 8px; }
+.logic-box { border: 1px solid var(--border); border-radius: 4px; padding: 14px 16px; margin: 12px 0; background: #fafafa; }
+.logic-box p { font-size: 14px; margin: 4px 0; }
+.logic-box .ja { color: var(--gray); font-size: 12px; margin: 2px 0 8px; }
+.structure { border: 1px solid var(--gray); font-family: monospace; font-size: 14px; padding: 10px 14px; margin: 10px 0; background: #fafafa; border-radius: 3px; }
+.structure div { margin: 2px 0; }
+.legend { font-size: 11px; color: var(--lgray); margin: -6px 0 10px 2px; font-style: italic; }
+.check-pair { border: 3px solid var(--black); border-radius: 4px; padding: 12px 16px; margin: 10px 0; }
+.check-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin: 6px 0; }
+.check-row + .check-row { margin-top: 10px; padding-top: 10px; border-top: 1px solid #eee; }
+.check-mark { font-size: 18px; font-weight: 700; flex-shrink: 0; }
+.check-mark.ok { color: var(--black); }
+.check-mark.ng { color: var(--red); }
+.check-text { font-family: monospace; font-size: 15px; }
+.check-text.ng { color: var(--red); }
+.check-reason { color: var(--gray); font-size: 13px; margin-top: 3px; margin-left: 28px; font-style: italic; display: block; width: 100%; }
+.example-box { border: 3px solid var(--black); border-radius: 4px; padding: 12px 16px; margin: 10px 0; }
+.example-label { font-weight: 700; font-size: 12px; letter-spacing: 1px; margin-bottom: 8px; }
+.example-line { font-family: monospace; font-size: 14px; margin: 3px 0; }
+.example-line.en { color: var(--lgray); font-size: 12px; font-style: italic; font-family: Arial, sans-serif; }
+.example-line.blank { height: 6px; }
+.note { border-left: 4px solid var(--black); padding: 10px 14px; margin: 14px 0; font-size: 13px; }
+.note-label { font-weight: 700; margin-bottom: 6px; }
+.note ul { padding-left: 16px; }
+.note li { margin: 4px 0; }
+.note .ja { color: var(--gray); font-size: 12px; }
+.exception-box { border: 2px solid var(--black); border-radius: 4px; padding: 14px 16px; margin: 12px 0; font-size: 14px; }
+.exception-title { font-weight: 700; margin-bottom: 10px; }
+.step-box { margin: 12px 0; }
+.step-row { display: flex; align-items: flex-start; gap: 10px; margin: 8px 0; font-size: 14px; }
+.step-num { background: var(--black); color: var(--white); font-size: 12px; font-weight: 700; min-width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.step-content { flex: 1; }
+.step-content .ja { color: var(--gray); font-size: 12px; margin-top: 2px; }
+.badge { display: inline-block; font-size: 10px; border: 1px solid var(--border); border-radius: 2px; padding: 1px 5px; color: var(--gray); margin-left: 4px; }
+.badge.today { border-color: var(--black); color: var(--black); background: var(--yellow); font-weight:700; }
+.use-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 12px 0; }
+.use-table th, .use-table td { border: 1px solid var(--border); padding: 8px 10px; vertical-align: top; }
+.use-table th { font-weight: 700; background: #fafafa; }
+.use-table .use-num { font-weight: 700; width: 28px; text-align: center; }
+.use-table .use-lesson { width: 70px; color: var(--lgray); font-size: 12px; }
+.use-table .today-row { background: var(--yellow); }
+.particle-big { font-size: 48px; font-weight: 900; line-height: 1; margin-right: 10px; vertical-align: middle; }
+.particle-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.particle-header-text h2 { margin: 0 0 4px; font-size: 18px; }
+.particle-header-text p { font-size: 13px; color: var(--gray); margin: 0; }
+.overview-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 12px 0; }
+.overview-table th, .overview-table td { border: 1px solid var(--border); padding: 7px 10px; vertical-align: top; }
+.overview-table th { font-weight: 700; background: #fafafa; }
+.divider { border: none; border-top: 2px dashed var(--border); margin: 20px 0; }
+.form-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 10px 0 14px; }
+.form-table th, .form-table td { border: 1px solid var(--border); padding: 7px 10px; vertical-align: top; }
+.form-table th { font-weight: 700; background: #fafafa; }
+.form-table .form-ok { color: var(--black); font-family: monospace; font-weight: 700; }
+.form-table .form-ng { color: var(--red); font-family: monospace; text-decoration: line-through; }
+ruby rt { font-size: 10px; color: var(--lgray); }
+@media print {
+  nav { display: none !important; }
+  body { background: #fff; font-size: 13px; }
+  .page { max-width: 100%; padding: 0; }
+  .section { border: 1px solid #999; margin: 10px 0; page-break-inside: avoid; }
+  .check-text.ng { color: #000; text-decoration: line-through; }
+  .check-mark.ng { color: #000; }
+  a { color: #000; text-decoration: none; }
+  .use-table .today-row { background: #f0f0f0; }
+}
+</style>
+</head>
+<body>
+
+<div class="title-bar">
+  <div class="page">
+    <h1>JLPT N5 <span><ruby>補助資料<rt>ほじょしりょう</rt></ruby> Reference Sheet</span></h1>
+    <div class="sub"><ruby>助詞<rt>じょし</rt></ruby> Particles</div>
+    <div class="toc">は ・ を ・ に ・ で ・ が ・ と ・ から ・ へ ・ も ・ の ・ や</div>
+  </div>
+</div>
+
+<nav>
+  <a href="#overview"><ruby>一覧<rt>いちらん</rt></ruby> Overview</a>
+  <a href="#wa">は <span style="font-size:10px;color:var(--lgray);">L1</span></a>
+  <a href="#wo">を <span style="font-size:10px;color:var(--lgray);">L4</span></a>
+  <a href="#ni">に <span style="font-size:10px;color:var(--lgray);">L5</span></a>
+  <a href="#de">で <span style="font-size:10px;color:var(--lgray);">L4</span></a>
+  <a href="#ga">が <span style="font-size:10px;color:var(--lgray);">L7</span></a>
+  <a href="#to">と <span style="font-size:10px;color:var(--lgray);">L8</span></a>
+  <a href="#kara">から <span style="font-size:10px;color:var(--lgray);">L5</span></a>
+  <a href="#e">へ <span style="font-size:10px;color:var(--lgray);">L5</span></a>
+  <a href="#mo">も <span style="font-size:10px;color:var(--lgray);">L3</span></a>
+  <a href="#no">の <span style="font-size:10px;color:var(--lgray);">L2</span></a>
+  <a href="#ya">や <span style="font-size:10px;color:var(--lgray);">L8</span></a>
+  <a href="#summary">まとめ Summary</a>
+</nav>
+
+<div class="page">
+
+<!-- ══════════════════════════════════════
+     一覧テーブル
+══════════════════════════════════════ -->
+<div class="section" id="overview">
+  <div class="section-header"><ruby>助詞<rt>じょし</rt></ruby><ruby>一覧<rt>いちらん</rt></ruby> <span class="ja">All Particles at a Glance</span></div>
+  <div class="section-body">
+    <p style="font-size:13px;color:var(--gray);margin-bottom:12px;">Each particle has several uses. This table shows all uses and which lesson they appear in.<br>
+    <span style="font-size:11px;color:var(--lgray);">→ 各<ruby>助詞<rt>じょし</rt></ruby>には<ruby>複数<rt>ふくすう</rt></ruby>の<ruby>使い方<rt>つかいかた</rt></ruby>があります。この<ruby>表<rt>ひょう</rt></ruby>で<ruby>全用法<rt>ぜんようほう</rt></ruby>と<ruby>習う<rt>なら</rt></ruby>レッスンを<ruby>確認<rt>かくにん</rt></ruby>できます。</span></p>
+    <table class="overview-table">
+      <thead>
+        <tr>
+          <th style="width:40px;"><ruby>助詞<rt>じょし</rt></ruby></th>
+          <th style="width:60px;">Lesson</th>
+          <th style="width:180px;">Use <ruby>用法<rt>ようほう</rt></ruby></th>
+          <th><ruby>例文<rt>れいぶん</rt></ruby> Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td rowspan="2" style="font-size:22px;font-weight:900;text-align:center;vertical-align:middle;">は</td><td>L1</td><td>① <ruby>主題<rt>しゅだい</rt></ruby> topic marker</td><td style="font-family:monospace;"><ruby>山田<rt>やまだ</rt></ruby>さん<strong>は</strong> <ruby>学生<rt>がくせい</rt></ruby>です。<span style="color:var(--lgray);font-size:11px;"> (Yamada-san is a student.)</span></td></tr>
+        <tr><td>L17</td><td>② <ruby>対比<rt>たいひ</rt></ruby>・<ruby>強調<rt>きょうちょう</rt></ruby> contrast</td><td style="font-family:monospace;">しゅくだい<strong>は</strong> あした だしてください。<span style="color:var(--lgray);font-size:11px;"> (Homework — hand it in tomorrow.)</span></td></tr>
+        <tr style="border-top:2px solid var(--border);"><td rowspan="3" style="font-size:22px;font-weight:900;text-align:center;vertical-align:middle;">を</td><td>L4</td><td>① <ruby>目的語<rt>もくてきご</rt></ruby> object marker</td><td style="font-family:monospace;">テレビ<strong>を</strong> <ruby>見<rt>み</rt></ruby>ます。<span style="color:var(--lgray);font-size:11px;"> (I watch TV.)</span></td></tr>
+        <tr><td>L10</td><td>② <ruby>離点<rt>りてん</rt></ruby> leaving a place</td><td style="font-family:monospace;">バス<strong>を</strong> おります。<span style="color:var(--lgray);font-size:11px;"> (I get off the bus.)</span></td></tr>
+        <tr><td>L10</td><td>③ <ruby>経路<rt>けいろ</rt></ruby> path of movement</td><td style="font-family:monospace;">こうえん<strong>を</strong> あるきます。<span style="color:var(--lgray);font-size:11px;"> (I walk through the park.)</span></td></tr>
+        <tr style="border-top:2px solid var(--border);"><td rowspan="6" style="font-size:22px;font-weight:900;text-align:center;vertical-align:middle;">に</td><td>L5</td><td>① <ruby>時<rt>とき</rt></ruby> time</td><td style="font-family:monospace;">6<ruby>時<rt>じ</rt></ruby><strong>に</strong> おきます。<span style="color:var(--lgray);font-size:11px;"> (I wake up at 6.)</span></td></tr>
+        <tr><td>L7</td><td>② <ruby>対象<rt>たいしょう</rt></ruby> target of feelings</td><td style="font-family:monospace;"><ruby>りょうり<rt></rt></ruby>が <ruby>好き<rt>すき</rt></ruby>です。 /<ruby>田中<rt>たなか</rt></ruby>さん<strong>に</strong> あいます。<span style="color:var(--lgray);font-size:11px;"> (I meet Tanaka-san.)</span></td></tr>
+        <tr><td>L8</td><td>③ <ruby>存在<rt>そんざい</rt></ruby>の<ruby>場所<rt>ばしょ</rt></ruby> location of existence</td><td style="font-family:monospace;">つくえの<ruby>上<rt>うえ</rt></ruby><strong>に</strong> <ruby>本<rt>ほん</rt></ruby>が あります。<span style="color:var(--lgray);font-size:11px;"> (There is a book on the desk.)</span></td></tr>
+        <tr><td>L9</td><td>④ <ruby>目的<rt>もくてき</rt></ruby> purpose of movement</td><td style="font-family:monospace;">かいもの<strong>に</strong> いきます。<span style="color:var(--lgray);font-size:11px;"> (I go shopping.)</span></td></tr>
+        <tr><td>L10</td><td>⑤ <ruby>着点<rt>ちゃくてん</rt></ruby> destination</td><td style="font-family:monospace;"><ruby>東京<rt>とうきょう</rt></ruby><strong>に</strong> つきました。<span style="color:var(--lgray);font-size:11px;"> (I arrived in Tokyo.)</span></td></tr>
+        <tr><td>L14</td><td>⑥ <ruby>置く<rt>お</rt></ruby><ruby>場所<rt>ばしょ</rt></ruby> place to put something</td><td style="font-family:monospace;">つくえの<ruby>上<rt>うえ</rt></ruby><strong>に</strong> <ruby>本<rt>ほん</rt></ruby>を おきます。<span style="color:var(--lgray);font-size:11px;"> (I put the book on the desk.)</span></td></tr>
+        <tr style="border-top:2px solid var(--border);"><td rowspan="3" style="font-size:22px;font-weight:900;text-align:center;vertical-align:middle;">で</td><td>L4</td><td>① <ruby>動作<rt>どうさ</rt></ruby>の<ruby>場所<rt>ばしょ</rt></ruby> place of action</td><td style="font-family:monospace;">としょかん<strong>で</strong> <ruby>本<rt>ほん</rt></ruby>を <ruby>読<rt>よ</rt></ruby>みます。<span style="color:var(--lgray);font-size:11px;"> (I read at the library.)</span></td></tr>
+        <tr><td>L5</td><td>② <ruby>方法<rt>ほうほう</rt></ruby>・<ruby>手段<rt>しゅだん</rt></ruby> means / method</td><td style="font-family:monospace;">バス<strong>で</strong> いきます。<span style="color:var(--lgray);font-size:11px;"> (I go by bus.)</span></td></tr>
+        <tr><td>L19</td><td>③ <ruby>範囲<rt>はんい</rt></ruby>・<ruby>合計<rt>ごうけい</rt></ruby> total / within a group</td><td style="font-family:monospace;">3<ruby>人<rt>にん</rt></ruby><strong>で</strong> <ruby>食<rt>た</rt></ruby>べました。<span style="color:var(--lgray);font-size:11px;"> (The three of us ate together.)</span></td></tr>
+        <tr style="border-top:2px solid var(--border);"><td rowspan="4" style="font-size:22px;font-weight:900;text-align:center;vertical-align:middle;">が</td><td>L7/8</td><td>① <ruby>主語<rt>しゅご</rt></ruby> subject marker</td><td style="font-family:monospace;"><ruby>部屋<rt>へや</rt></ruby><strong>に</strong> パソコン<strong>が</strong> あります。<span style="color:var(--lgray);font-size:11px;"> (There is a PC in the room.)</span></td></tr>
+        <tr><td>L7</td><td>② <ruby>対象<rt>たいしょう</rt></ruby> object of feelings</td><td style="font-family:monospace;"><ruby>りょうり<rt></rt></ruby><strong>が</strong> <ruby>好き<rt>すき</rt></ruby>です。<span style="color:var(--lgray);font-size:11px;"> (I like cooking.)</span></td></tr>
+        <tr><td>L11</td><td>③ <ruby>逆接<rt>ぎゃくせつ</rt></ruby> "but"</td><td style="font-family:monospace;"><ruby>日本語<rt>にほんご</rt></ruby>は <ruby>好き<rt>すき</rt></ruby>です<strong>が</strong>、むずかしいです。<span style="color:var(--lgray);font-size:11px;"> (I like Japanese, but it is difficult.)</span></td></tr>
+        <tr><td>L17</td><td>④ <ruby>描写<rt>びょうしゃ</rt></ruby> describing a scene</td><td style="font-family:monospace;"><ruby>雨<rt>あめ</rt></ruby><strong>が</strong> ふっています。<span style="color:var(--lgray);font-size:11px;"> (It is raining.)</span></td></tr>
+        <tr style="border-top:2px solid var(--border);"><td rowspan="2" style="font-size:22px;font-weight:900;text-align:center;vertical-align:middle;">と</td><td>L8</td><td>① <ruby>並列<rt>へいれつ</rt></ruby> complete list ("and")</td><td style="font-family:monospace;"><ruby>本<rt>ほん</rt></ruby><strong>と</strong> ノートが あります。<span style="color:var(--lgray);font-size:11px;"> (There is a book and a notebook.)</span></td></tr>
+        <tr><td>L11</td><td>② <ruby>共同<rt>きょうどう</rt></ruby> "together with"</td><td style="font-family:monospace;">ともだち<strong>と</strong> いきます。<span style="color:var(--lgray);font-size:11px;"> (I go with a friend.)</span></td></tr>
+        <tr style="border-top:2px solid var(--border);"><td rowspan="2" style="font-size:22px;font-weight:900;text-align:center;vertical-align:middle;">から</td><td>L5</td><td>① <ruby>起点<rt>きてん</rt></ruby> starting point</td><td style="font-family:monospace;">9<ruby>時<rt>じ</rt></ruby><strong>から</strong> <ruby>授業<rt>じゅぎょう</rt></ruby>が あります。<span style="color:var(--lgray);font-size:11px;"> (Class starts at 9.)</span></td></tr>
+        <tr><td>L19</td><td>② <ruby>理由<rt>りゆう</rt></ruby> reason ("because")</td><td style="font-family:monospace;"><ruby>雨<rt>あめ</rt></ruby>だ<strong>から</strong>、いきません。<span style="color:var(--lgray);font-size:11px;"> (Because it is raining, I won't go.)</span></td></tr>
+        <tr style="border-top:2px solid var(--border);"><td style="font-size:22px;font-weight:900;text-align:center;vertical-align:middle;">へ</td><td>L5</td><td>① <ruby>方向<rt>ほうこう</rt></ruby>・<ruby>目的地<rt>もくてきち</rt></ruby> direction / destination</td><td style="font-family:monospace;">こうえん<strong>へ</strong> いきます。<span style="color:var(--lgray);font-size:11px;"> (I go to the park.)</span></td></tr>
+        <tr style="border-top:2px solid var(--border);"><td style="font-size:22px;font-weight:900;text-align:center;vertical-align:middle;">も</td><td>L3</td><td>① <ruby>同様<rt>どうよう</rt></ruby> "also / too"</td><td style="font-family:monospace;"><ruby>私<rt>わたし</rt></ruby><strong>も</strong> <ruby>学生<rt>がくせい</rt></ruby>です。<span style="color:var(--lgray);font-size:11px;"> (I am also a student.)</span></td></tr>
+        <tr style="border-top:2px solid var(--border);"><td style="font-size:22px;font-weight:900;text-align:center;vertical-align:middle;">の</td><td>L2/3</td><td>① <ruby>所有<rt>しょゆう</rt></ruby>・<ruby>関係<rt>かんけい</rt></ruby> possession / connection</td><td style="font-family:monospace;"><ruby>私<rt>わたし</rt></ruby><strong>の</strong> <ruby>本<rt>ほん</rt></ruby>です。<span style="color:var(--lgray);font-size:11px;"> (It is my book.)</span></td></tr>
+        <tr style="border-top:2px solid var(--border);"><td style="font-size:22px;font-weight:900;text-align:center;vertical-align:middle;">や</td><td>L8</td><td>① <ruby>例示<rt>れいじ</rt></ruby> partial list ("things like")</td><td style="font-family:monospace;"><ruby>本<rt>ほん</rt></ruby><strong>や</strong> ノートが あります。<span style="color:var(--lgray);font-size:11px;"> (There are books, notebooks, etc.)</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     は
+══════════════════════════════════════ -->
+<div class="section" id="wa">
+  <div class="section-header">は <span class="ja">wa — topic marker / contrast &nbsp;<span class="badge today">L1</span></span></div>
+  <div class="section-body">
+    <table class="use-table">
+      <thead><tr><th class="use-num">#</th><th>Use <ruby>用法<rt>ようほう</rt></ruby></th><th class="use-lesson">Lesson</th><th>Example <ruby>例文<rt>れいぶん</rt></ruby></th></tr></thead>
+      <tbody>
+        <tr class="today-row"><td class="use-num">①</td><td><ruby>主題<rt>しゅだい</rt></ruby> topic marker<br><span style="color:var(--lgray);font-size:11px;">"~ is / ~ (topic)"</span></td><td class="use-lesson">L1</td><td style="font-family:monospace;"><ruby>山田<rt>やまだ</rt></ruby>さん<strong>は</strong> <ruby>学生<rt>がくせい</rt></ruby>です。<br><span style="color:var(--lgray);font-size:11px;">(Yamada-san is a student.)</span></td></tr>
+        <tr><td class="use-num">②</td><td><ruby>対比<rt>たいひ</rt></ruby>・<ruby>強調<rt>きょうちょう</rt></ruby> contrast<br><span style="color:var(--lgray);font-size:11px;">"~ (as for ~)" — highlights the topic</span></td><td class="use-lesson">L17</td><td style="font-family:monospace;">しゅくだい<strong>は</strong> あした だしてください。<br><span style="color:var(--lgray);font-size:11px;">(As for homework, hand it in tomorrow.)</span></td></tr>
+      </tbody>
+    </table>
+
+    <h3>① <ruby>主題<rt>しゅだい</rt></ruby> Topic marker <span class="badge today">L1</span></h3>
+    <div class="logic-box">
+      <p><strong>「は」</strong> shows the <strong>topic</strong> of the sentence — what you are talking about.</p>
+      <p class="ja">→ 「は」は<ruby>文<rt>ぶん</rt></ruby>の<ruby>主題<rt>しゅだい</rt></ruby>（<ruby>何<rt>なに</rt></ruby>について<ruby>話<rt>はな</rt></ruby>しているか）を<ruby>示<rt>しめ</rt></ruby>します。(Shows what the sentence is about.)</p>
+      <p style="margin-top:8px;font-size:14px;">⚠️ 「は」is written as は but <strong>pronounced "wa"</strong>.<br>
+      <span style="color:var(--gray);font-size:12px;">→ 「は」は「わ」と<ruby>発音<rt>はつおん</rt></ruby>します。(Pronounced "wa", not "ha".)</span></p>
+    </div>
+    <div class="structure"><div>N + <strong>は</strong> + … です</div></div>
+    <div class="legend">N = noun（<ruby>名詞<rt>めいし</rt></ruby>）</div>
+    <div class="check-pair">
+      <div class="check-row">
+        <span class="check-mark ok">○</span>
+        <span class="check-text"><ruby>山田<rt>やまだ</rt></ruby>さんは <ruby>学生<rt>がくせい</rt></ruby>です。</span>
+        <span class="check-reason">Topic + は + description — correct.<br>→ <ruby>主題<rt>しゅだい</rt></ruby>＋は＋<ruby>説明<rt>せつめい</rt></ruby> — <ruby>正しい<rt>ただしい</rt></ruby>。(Yamada-san is a student.)</span>
+      </div>
+      <div class="check-row">
+        <span class="check-mark ng">×</span>
+        <span class="check-text ng"><ruby>山田<rt>やまだ</rt></ruby>さんが <ruby>学生<rt>がくせい</rt></ruby>です。</span>
+        <span class="check-reason">Use は for the topic of the sentence, not が.<br>→ <ruby>文<rt>ぶん</rt></ruby>の<ruby>主題<rt>しゅだい</rt></ruby>には「は」を<ruby>使<rt>つか</rt></ruby>います。</span>
+      </div>
+    </div>
+
+    <h3>② <ruby>対比<rt>たいひ</rt></ruby>・<ruby>強調<rt>きょうちょう</rt></ruby> Contrast / Emphasis <span class="badge">L17</span></h3>
+    <div class="logic-box">
+      <p>When you want to <strong>highlight or contrast</strong> the object of a sentence, change「を」→「は」.</p>
+      <p class="ja">→ <ruby>目的語<rt>もくてきご</rt></ruby>を<ruby>強調<rt>きょうちょう</rt></ruby>したり<ruby>対比<rt>たいひ</rt></ruby>したりするとき、「を」→「は」に<ruby>変える<rt>か</rt></ruby>。(Change を to は to highlight the object.)</p>
+    </div>
+    <div class="example-box">
+      <div class="example-label">EXAMPLE</div>
+      <div class="example-line">しゅくだい<strong>は</strong> あした だしてください。</div>
+      <div class="example-line en">Please hand in your homework tomorrow. (homework = highlighted topic)</div>
+      <div class="example-line" style="color:var(--lgray);font-size:12px;margin-top:4px;"><ruby>元<rt>もと</rt></ruby>の<ruby>形<rt>かたち</rt></ruby> original: しゅくだい<span style="color:var(--red);">を</span> あした だしてください → しゅくだい<strong>は</strong>…</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     を
+══════════════════════════════════════ -->
+<div class="section" id="wo">
+  <div class="section-header">を <span class="ja">wo — object / leaving / path &nbsp;<span class="badge today">L4</span></span></div>
+  <div class="section-body">
+    <table class="use-table">
+      <thead><tr><th class="use-num">#</th><th>Use <ruby>用法<rt>ようほう</rt></ruby></th><th class="use-lesson">Lesson</th><th>Example <ruby>例文<rt>れいぶん</rt></ruby></th></tr></thead>
+      <tbody>
+        <tr class="today-row"><td class="use-num">①</td><td><ruby>目的語<rt>もくてきご</rt></ruby> object marker<br><span style="color:var(--lgray);font-size:11px;">"do ~ to / watch / eat…"</span></td><td class="use-lesson">L4</td><td style="font-family:monospace;">テレビ<strong>を</strong> <ruby>見<rt>み</rt></ruby>ます。<br><span style="color:var(--lgray);font-size:11px;">(I watch TV.)</span></td></tr>
+        <tr><td class="use-num">②</td><td><ruby>離点<rt>りてん</rt></ruby> leaving a place<br><span style="color:var(--lgray);font-size:11px;">"get off / leave ~"</span></td><td class="use-lesson">L10</td><td style="font-family:monospace;">バス<strong>を</strong> おります。<br><span style="color:var(--lgray);font-size:11px;">(I get off the bus.)</span></td></tr>
+        <tr><td class="use-num">③</td><td><ruby>経路<rt>けいろ</rt></ruby> path of movement<br><span style="color:var(--lgray);font-size:11px;">"walk through / along ~"</span></td><td class="use-lesson">L10</td><td style="font-family:monospace;">こうえん<strong>を</strong> あるきます。<br><span style="color:var(--lgray);font-size:11px;">(I walk through the park.)</span></td></tr>
+      </tbody>
+    </table>
+
+    <h3>① <ruby>目的語<rt>もくてきご</rt></ruby> Object marker <span class="badge today">L4</span></h3>
+    <div class="logic-box">
+      <p><strong>「を」</strong> marks the <strong>object</strong> of an action — what you do something to.</p>
+      <p class="ja">→ 「を」は<ruby>動作<rt>どうさ</rt></ruby>の<ruby>対象<rt>たいしょう</rt></ruby>（<ruby>何<rt>なに</rt></ruby>をするか）を<ruby>示<rt>しめ</rt></ruby>します。(Shows what the action is done to.)</p>
+      <p style="margin-top:6px;font-size:14px;">⚠️ 「を」is written as を but <strong>pronounced "o"</strong>.<br>
+      <span style="color:var(--gray);font-size:12px;">→ 「を」は「お」と<ruby>発音<rt>はつおん</rt></ruby>します。</span></p>
+    </div>
+    <div class="structure"><div>N(<ruby>object<rt>もくてきご</rt></ruby>) + <strong>を</strong> + Verb</div></div>
+    <div class="legend">N = noun（<ruby>名詞<rt>めいし</rt></ruby>）　V = verb（<ruby>動詞<rt>どうし</rt></ruby>）</div>
+    <div class="check-pair">
+      <div class="check-row">
+        <span class="check-mark ok">○</span>
+        <span class="check-text"><ruby>私<rt>わたし</rt></ruby>は テレビを <ruby>見<rt>み</rt></ruby>ます。</span>
+        <span class="check-reason">Object + を + verb — correct.<br>→ <ruby>目的語<rt>もくてきご</rt></ruby>＋を＋<ruby>動詞<rt>どうし</rt></ruby>。(I watch TV.)</span>
+      </div>
+      <div class="check-row">
+        <span class="check-mark ng">×</span>
+        <span class="check-text ng"><ruby>私<rt>わたし</rt></ruby>は テレビは <ruby>見<rt>み</rt></ruby>ます。</span>
+        <span class="check-reason">Use を for the object, not は (unless contrasting).<br>→ <ruby>目的語<rt>もくてきご</rt></ruby>には「を」を<ruby>使<rt>つか</rt></ruby>います。</span>
+      </div>
+    </div>
+
+    <h3>② <ruby>離点<rt>りてん</rt></ruby> Leaving a place <span class="badge">L10</span></h3>
+    <div class="logic-box">
+      <p><strong>「を」</strong> after a vehicle or place shows you are <strong>leaving</strong> it.</p>
+      <p class="ja">→ <ruby>乗り物<rt>のりもの</rt></ruby>や<ruby>場所<rt>ばしょ</rt></ruby>の<ruby>後<rt>あと</rt></ruby>に「を」をつけると、そこから<ruby>離れる<rt>はな</rt></ruby>ことを<ruby>示<rt>しめ</rt></ruby>します。(Shows leaving a vehicle or place.)</p>
+      <p style="margin-top:8px;font-size:14px;">Think of it this way: the action starts <strong>from inside</strong> the vehicle or place — you are moving <strong>out of</strong> it.<br>
+      <span style="color:var(--gray);font-size:12px;">→ <ruby>乗り物<rt>のりもの</rt></ruby>・<ruby>場所<rt>ばしょ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>から<ruby>外<rt>そと</rt></ruby>へ<ruby>出る<rt>で</rt></ruby><ruby>動作<rt>どうさ</rt></ruby>に「を」を<ruby>使<rt>つか</rt></ruby>います。（<ruby>降りる<rt>おりる</rt></ruby>・<ruby>出る<rt>で</rt></ruby>・<ruby>卒業する<rt>そつぎょうする</rt></ruby> など）</span></p>
+    </div>
+    <div class="structure"><div>N(<ruby>vehicle/place<rt>のりもの・ばしょ</rt></ruby>) + <strong>を</strong> + おります／でます</div></div>
+    <div class="legend">N = noun（<ruby>名詞<rt>めいし</rt></ruby>）</div>
+
+    <h3>③ <ruby>経路<rt>けいろ</rt></ruby> Path of movement <span class="badge">L10</span></h3>
+    <div class="logic-box">
+      <p><strong>「を」</strong> after a place shows you are <strong>moving through</strong> that place.</p>
+      <p class="ja">→ <ruby>場所<rt>ばしょ</rt></ruby>の<ruby>後<rt>あと</rt></ruby>に「を」をつけると、その<ruby>場所<rt>ばしょ</rt></ruby>を<ruby>通って<rt>とお</rt></ruby><ruby>移動<rt>いどう</rt></ruby>することを<ruby>示<rt>しめ</rt></ruby>します。(Shows moving through a place.)</p>
+      <p style="margin-top:8px;font-size:14px;">The place is the <strong>route</strong> you pass through — not where you stop.<br>
+      <span style="color:var(--gray);font-size:12px;">→ その<ruby>場所<rt>ばしょ</rt></ruby>は<ruby>通り道<rt>とおりみち</rt></ruby>（<ruby>経路<rt>けいろ</rt></ruby>）です。そこで<ruby>止まる<rt>と</rt></ruby>わけではありません。（あるく・はしる・とぶ など<ruby>移動動詞<rt>いどうどうし</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>使<rt>つか</rt></ruby>います）</span></p>
+    </div>
+    <div class="structure"><div>N(<ruby>place<rt>ばしょ</rt></ruby>) + <strong>を</strong> + <ruby>movement verb<rt>いどうどうし</rt></ruby></div></div>
+    <div class="legend">N = noun（<ruby>名詞<rt>めいし</rt></ruby>）</div>
+    <div class="example-box">
+      <div class="example-label">EXAMPLE ② ③</div>
+      <div class="example-line">バス<strong>を</strong> おります。</div>
+      <div class="example-line en">I get off the bus. ← ② leaving</div>
+      <div class="example-line blank"></div>
+      <div class="example-line">こうえん<strong>を</strong> あるきます。</div>
+      <div class="example-line en">I walk through the park. ← ③ path</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     に
+══════════════════════════════════════ -->
+<div class="section" id="ni">
+  <div class="section-header">に <span class="ja">ni — time / target / location / purpose / destination / placement &nbsp;<span class="badge today">L5</span></span></div>
+  <div class="section-body">
+    <table class="use-table">
+      <thead><tr><th class="use-num">#</th><th>Use <ruby>用法<rt>ようほう</rt></ruby></th><th class="use-lesson">Lesson</th><th>Example <ruby>例文<rt>れいぶん</rt></ruby></th></tr></thead>
+      <tbody>
+        <tr class="today-row"><td class="use-num">①</td><td><ruby>時<rt>とき</rt></ruby> time<br><span style="color:var(--lgray);font-size:11px;">"at / on ~"</span></td><td class="use-lesson">L5</td><td style="font-family:monospace;">6<ruby>時<rt>じ</rt></ruby><strong>に</strong> おきます。<span style="color:var(--lgray);font-size:11px;"> (I wake up at 6.)</span></td></tr>
+        <tr><td class="use-num">②</td><td><ruby>対象<rt>たいしょう</rt></ruby> target of feelings / actions<br><span style="color:var(--lgray);font-size:11px;">"meet / give to ~"</span></td><td class="use-lesson">L7</td><td style="font-family:monospace;"><ruby>田中<rt>たなか</rt></ruby>さん<strong>に</strong> あいます。<span style="color:var(--lgray);font-size:11px;"> (I meet Tanaka-san.)</span></td></tr>
+        <tr><td class="use-num">③</td><td><ruby>存在<rt>そんざい</rt></ruby>の<ruby>場所<rt>ばしょ</rt></ruby> location of existence<br><span style="color:var(--lgray);font-size:11px;">"there is ~ in/on ~"</span></td><td class="use-lesson">L8</td><td style="font-family:monospace;"><ruby>机<rt>つくえ</rt></ruby>の<ruby>上<rt>うえ</rt></ruby><strong>に</strong> <ruby>本<rt>ほん</rt></ruby>があります。<span style="color:var(--lgray);font-size:11px;"> (There is a book on the desk.)</span></td></tr>
+        <tr><td class="use-num">④</td><td><ruby>目的<rt>もくてき</rt></ruby> purpose of movement<br><span style="color:var(--lgray);font-size:11px;">"go/come to do ~"</span></td><td class="use-lesson">L9</td><td style="font-family:monospace;">かいもの<strong>に</strong> いきます。<span style="color:var(--lgray);font-size:11px;"> (I go shopping.)</span></td></tr>
+        <tr><td class="use-num">⑤</td><td><ruby>着点<rt>ちゃくてん</rt></ruby> destination / arrival<br><span style="color:var(--lgray);font-size:11px;">"arrive in/at ~"</span></td><td class="use-lesson">L10</td><td style="font-family:monospace;"><ruby>東京<rt>とうきょう</rt></ruby><strong>に</strong> つきました。<span style="color:var(--lgray);font-size:11px;"> (I arrived in Tokyo.)</span></td></tr>
+        <tr><td class="use-num">⑥</td><td><ruby>置く場所<rt>おくばしょ</rt></ruby> place to put something<br><span style="color:var(--lgray);font-size:11px;">"put ~ on/in ~"</span></td><td class="use-lesson">L14</td><td style="font-family:monospace;"><ruby>机<rt>つくえ</rt></ruby>の<ruby>上<rt>うえ</rt></ruby><strong>に</strong> <ruby>本<rt>ほん</rt></ruby>をおきます。<span style="color:var(--lgray);font-size:11px;"> (I put the book on the desk.)</span></td></tr>
+      </tbody>
+    </table>
+
+    <h3>① <ruby>時<rt>とき</rt></ruby> Time <span class="badge today">L5</span></h3>
+    <div class="logic-box">
+      <p><strong>「に」</strong> after a specific time shows <strong>when</strong> an action happens.</p>
+      <p class="ja">→ <ruby>具体的<rt>ぐたいてき</rt></ruby>な<ruby>時間<rt>じかん</rt></ruby>・<ruby>曜日<rt>ようび</rt></ruby>・<ruby>日付<rt>ひづけ</rt></ruby>の<ruby>後<rt>あと</rt></ruby>に「に」をつけます。(Add に after specific times, days, and dates.)</p>
+      <p style="margin-top:8px;font-size:13px;color:var(--red);">⚠️ Do NOT use に with: きょう・あした・きのう・まいにち・いつ<br>
+      <span style="color:var(--gray);">→ きょう・あした・きのう・まいにち・いつ には「に」はつけません。</span></p>
+    </div>
+    <div class="structure"><div>N[<ruby>時間<rt>じかん</rt></ruby>・<ruby>曜日<rt>ようび</rt></ruby>・<ruby>日付<rt>ひづけ</rt></ruby>] + <strong>に</strong> + Verb</div></div>
+    <div class="legend">N = noun（<ruby>名詞<rt>めいし</rt></ruby>）　V = verb（<ruby>動詞<rt>どうし</rt></ruby>）</div>
+    <div class="check-pair">
+      <div class="check-row">
+        <span class="check-mark ok">○</span>
+        <span class="check-text"><ruby>月曜日<rt>げつようび</rt></ruby>に <ruby>学校<rt>がっこう</rt></ruby>へ いきます。</span>
+        <span class="check-reason">Specific day + に — correct.<br>→ <ruby>具体的<rt>ぐたいてき</rt></ruby>な<ruby>曜日<rt>ようび</rt></ruby>＋に — <ruby>正しい<rt>ただしい</rt></ruby>。(I go to school on Monday.)</span>
+      </div>
+      <div class="check-row">
+        <span class="check-mark ng">×</span>
+        <span class="check-text ng">まいにちに <ruby>学校<rt>がっこう</rt></ruby>へ いきます。</span>
+        <span class="check-reason">Don't use に with まいにち (every day).<br>→ まいにち、きょう、あした などには「に」をつけません。</span>
+      </div>
+    </div>
+
+    <h3>③ <ruby>存在<rt>そんざい</rt></ruby>の<ruby>場所<rt>ばしょ</rt></ruby> Location of existence <span class="badge">L8</span></h3>
+    <div class="logic-box">
+      <p><strong>「に」</strong> after a place shows <strong>where something exists</strong> (with あります／います).</p>
+      <p class="ja">→ あります・いますと<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>使<rt>つか</rt></ruby>って、<ruby>物<rt>もの</rt></ruby>や<ruby>人<rt>ひと</rt></ruby>がある<ruby>場所<rt>ばしょ</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>します。(Used with あります／います to show where things/people are.)</p>
+      <p style="margin-top:8px;font-size:14px;"><strong>Key rule:</strong> に shows <strong>where something is</strong> (existence). で shows <strong>where something happens</strong> (action).<br>
+      <span style="color:var(--gray);font-size:12px;">→ に＝<ruby>存在<rt>そんざい</rt></ruby>の<ruby>場所<rt>ばしょ</rt></ruby>（ある・いる）　で＝<ruby>動作<rt>どうさ</rt></ruby>の<ruby>場所<rt>ばしょ</rt></ruby>（する・<ruby>食べる<rt>た</rt></ruby>・<ruby>読む<rt>よ</rt></ruby>など）</span></p>
+    </div>
+    <div class="structure">
+      <div>N[<ruby>場所<rt>ばしょ</rt></ruby>] + <strong>に</strong> + N[<ruby>物<rt>もの</rt></ruby>] + が + あります</div>
+      <div>N[<ruby>場所<rt>ばしょ</rt></ruby>] + <strong>に</strong> + N[<ruby>人<rt>ひと</rt></ruby>] + が + います</div>
+    </div>
+    <div class="legend">N = noun（<ruby>名詞<rt>めいし</rt></ruby>）</div>
+
+    <h3>④ <ruby>目的<rt>もくてき</rt></ruby> Purpose of movement <span class="badge">L9</span></h3>
+    <div class="logic-box">
+      <p><strong>「に」</strong> shows the <strong>purpose</strong> (reason) for going somewhere.</p>
+      <p class="ja">→ <ruby>移動<rt>いどう</rt></ruby>する<ruby>目的<rt>もくてき</rt></ruby>（<ruby>理由<rt>りゆう</rt></ruby>）を<ruby>示<rt>しめ</rt></ruby>します。「〜しに いく」の<ruby>形<rt>かたち</rt></ruby>。(Shows why you are going — "go to do ~".)</p>
+      <p style="margin-top:8px;font-size:14px;"><strong>How to form the purpose:</strong><br>
+      <span style="color:var(--gray);font-size:12px;">→ <ruby>目的<rt>もくてき</rt></ruby>の<ruby>作り方<rt>つくりかた</rt></ruby>：</span></p>
+      <table class="form-table" style="margin-top:6px;">
+        <thead><tr><th><ruby>前<rt>まえ</rt></ruby>に<ruby>来る<rt>く</rt></ruby><ruby>品詞<rt>ひんし</rt></ruby> What comes before に</th><th><ruby>形<rt>かたち</rt></ruby> Form</th><th><ruby>例<rt>れい</rt></ruby> Example</th></tr></thead>
+        <tbody>
+          <tr><td><ruby>動詞<rt>どうし</rt></ruby>のます<ruby>形<rt>けい</rt></ruby>（「ます」を<ruby>取る<rt>と</rt></ruby>） verb stem</td><td class="form-ok">Vます→V + に</td><td style="font-family:monospace;"><ruby>買い物<rt>かいもの</rt></ruby> + に → <ruby>買い物<rt>かいもの</rt></ruby>に いきます。<span style="color:var(--lgray);font-size:11px;"> (go shopping)</span></td></tr>
+          <tr><td><ruby>名詞<rt>めいし</rt></ruby> noun</td><td class="form-ok">N + に</td><td style="font-family:monospace;"><ruby>花見<rt>はなみ</rt></ruby> + に → <ruby>花見<rt>はなみ</rt></ruby>に いきます。<span style="color:var(--lgray);font-size:11px;"> (go to see cherry blossoms)</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="structure"><div>[<ruby>purpose<rt>もくてき</rt></ruby>] + <strong>に</strong> + <ruby>place<rt>ばしょ</rt></ruby> + へ + いきます／きます</div></div>
+    <div class="legend">N = noun（<ruby>名詞<rt>めいし</rt></ruby>）　V = verb（<ruby>動詞<rt>どうし</rt></ruby>）</div>
+    <div class="example-box">
+      <div class="example-label">EXAMPLE ④</div>
+      <div class="example-line">しんじゅくへ かいもの<strong>に</strong> いきます。</div>
+      <div class="example-line en">I go to Shinjuku to shop. (purpose = shopping)</div>
+    </div>
+
+    <div class="note">
+      <div class="note-label">📝 に vs へ — <ruby>着点<rt>ちゃくてん</rt></ruby> vs <ruby>方向<rt>ほうこう</rt></ruby></div>
+      <ul>
+        <li><strong>に</strong>（⑤）― destination, arrival point: <ruby>東京<rt>とうきょう</rt></ruby>に つきました。<span style="color:var(--lgray);font-size:11px;"> (arrived IN Tokyo)</span>
+          <div class="ja">→ <ruby>到着点<rt>とうちゃくてん</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>します。</div>
+        </li>
+        <li><strong>へ</strong>（L5）― direction, heading toward: <ruby>東京<rt>とうきょう</rt></ruby>へ いきます。<span style="color:var(--lgray);font-size:11px;"> (going TOWARD Tokyo)</span>
+          <div class="ja">→ <ruby>方向<rt>ほうこう</rt></ruby>・<ruby>目的地<rt>もくてきち</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>します。</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     で
+══════════════════════════════════════ -->
+<div class="section" id="de">
+  <div class="section-header">で <span class="ja">de — place of action / means / total &nbsp;<span class="badge today">L4</span></span></div>
+  <div class="section-body">
+    <table class="use-table">
+      <thead><tr><th class="use-num">#</th><th>Use <ruby>用法<rt>ようほう</rt></ruby></th><th class="use-lesson">Lesson</th><th>Example <ruby>例文<rt>れいぶん</rt></ruby></th></tr></thead>
+      <tbody>
+        <tr class="today-row"><td class="use-num">①</td><td><ruby>動作<rt>どうさ</rt></ruby>の<ruby>場所<rt>ばしょ</rt></ruby> place of action<br><span style="color:var(--lgray);font-size:11px;">"do ~ at/in ~"</span></td><td class="use-lesson">L4</td><td style="font-family:monospace;">としょかん<strong>で</strong> <ruby>本<rt>ほん</rt></ruby>を <ruby>読<rt>よ</rt></ruby>みます。<span style="color:var(--lgray);font-size:11px;"> (I read at the library.)</span></td></tr>
+        <tr><td class="use-num">②</td><td><ruby>方法<rt>ほうほう</rt></ruby>・<ruby>手段<rt>しゅだん</rt></ruby> means / method<br><span style="color:var(--lgray);font-size:11px;">"by / with / in ~"</span></td><td class="use-lesson">L5</td><td style="font-family:monospace;">バス<strong>で</strong> いきます。<span style="color:var(--lgray);font-size:11px;"> (I go by bus.)</span></td></tr>
+        <tr><td class="use-num">③</td><td><ruby>範囲<rt>はんい</rt></ruby>・<ruby>合計<rt>ごうけい</rt></ruby> total / within a group<br><span style="color:var(--lgray);font-size:11px;">"all together / as a group"</span></td><td class="use-lesson">L19</td><td style="font-family:monospace;">3<ruby>人<rt>にん</rt></ruby><strong>で</strong> <ruby>食<rt>た</rt></ruby>べました。<span style="color:var(--lgray);font-size:11px;"> (The three of us ate.)</span></td></tr>
+      </tbody>
+    </table>
+
+    <h3>① <ruby>動作<rt>どうさ</rt></ruby>の<ruby>場所<rt>ばしょ</rt></ruby> Place of action <span class="badge today">L4</span></h3>
+    <div class="logic-box">
+      <p><strong>「で」</strong> shows <strong>where an action takes place</strong>.</p>
+      <p class="ja">→ <ruby>動作<rt>どうさ</rt></ruby>が<ruby>行<rt>おこな</rt></ruby>われる<ruby>場所<rt>ばしょ</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>します。(Shows where an action happens.)</p>
+    </div>
+    <div class="structure"><div>N[<ruby>場所<rt>ばしょ</rt></ruby>] + <strong>で</strong> + Verb</div></div>
+    <div class="legend">N = noun（<ruby>名詞<rt>めいし</rt></ruby>）　V = verb（<ruby>動詞<rt>どうし</rt></ruby>）</div>
+    <div class="check-pair">
+      <div class="check-row">
+        <span class="check-mark ok">○</span>
+        <span class="check-text">としょかんで <ruby>本<rt>ほん</rt></ruby>を <ruby>読<rt>よ</rt></ruby>みます。</span>
+        <span class="check-reason">Place of action + で — correct.<br>→ <ruby>動作<rt>どうさ</rt></ruby>の<ruby>場所<rt>ばしょ</rt></ruby>＋で。(I read at the library.)</span>
+      </div>
+      <div class="check-row">
+        <span class="check-mark ng">×</span>
+        <span class="check-text ng">としょかんに <ruby>本<rt>ほん</rt></ruby>を <ruby>読<rt>よ</rt></ruby>みます。</span>
+        <span class="check-reason">に shows location of existence (あります／います), not place of action.<br>→ <ruby>動作<rt>どうさ</rt></ruby>の<ruby>場所<rt>ばしょ</rt></ruby>には「に」ではなく「で」を<ruby>使<rt>つか</rt></ruby>います。</span>
+      </div>
+    </div>
+
+    <h3>② <ruby>方法<rt>ほうほう</rt></ruby>・<ruby>手段<rt>しゅだん</rt></ruby> Means / Method <span class="badge">L5</span></h3>
+    <div class="logic-box">
+      <p><strong>「で」</strong> shows <strong>how</strong> you do something — the tool, transport, or language used.</p>
+      <p class="ja">→ <ruby>手段<rt>しゅだん</rt></ruby>・<ruby>方法<rt>ほうほう</rt></ruby>（どうやってするか）を<ruby>示<rt>しめ</rt></ruby>します。(Shows how / with what.)</p>
+      <p style="margin-top:6px;font-size:13px;color:var(--gray);">Examples: バスで (by bus) ／ はしで (with chopsticks) ／ えいごで (in English)</p>
+    </div>
+    <div class="structure"><div>N[<ruby>手段<rt>しゅだん</rt></ruby>] + <strong>で</strong> + Verb</div></div>
+    <div class="legend">N = noun（<ruby>名詞<rt>めいし</rt></ruby>）　V = verb（<ruby>動詞<rt>どうし</rt></ruby>）</div>
+
+    <div class="note">
+      <div class="note-label">📝 で①（<ruby>場所<rt>ばしょ</rt></ruby>）vs で②（<ruby>手段<rt>しゅだん</rt></ruby>）</div>
+      <ul>
+        <li><strong>で①</strong> — place: としょかん<strong>で</strong> <ruby>読<rt>よ</rt></ruby>みます。<span style="color:var(--lgray);font-size:11px;"> (read AT the library)</span></li>
+        <li><strong>で②</strong> — means: バス<strong>で</strong> いきます。<span style="color:var(--lgray);font-size:11px;"> (go BY bus)</span></li>
+        <li>Same particle 「で」, two different uses — the meaning comes from context.<div class="ja">→ 「で」は2つの<ruby>用法<rt>ようほう</rt></ruby>がある。<ruby>文脈<rt>ぶんみゃく</rt></ruby>で<ruby>判断<rt>はんだん</rt></ruby>する。</div></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     が
+══════════════════════════════════════ -->
+<div class="section" id="ga">
+  <div class="section-header">が <span class="ja">ga — subject / feelings / but / scene &nbsp;<span class="badge today">L7</span></span></div>
+  <div class="section-body">
+    <table class="use-table">
+      <thead><tr><th class="use-num">#</th><th>Use <ruby>用法<rt>ようほう</rt></ruby></th><th class="use-lesson">Lesson</th><th>Example <ruby>例文<rt>れいぶん</rt></ruby></th></tr></thead>
+      <tbody>
+        <tr class="today-row"><td class="use-num">①</td><td><ruby>主語<rt>しゅご</rt></ruby> subject marker<br><span style="color:var(--lgray);font-size:11px;">"there is ~ / ~ exists"</span></td><td class="use-lesson">L8</td><td style="font-family:monospace;"><ruby>部屋<rt>へや</rt></ruby>にパソコン<strong>が</strong> あります。<span style="color:var(--lgray);font-size:11px;"> (There is a PC in the room.)</span></td></tr>
+        <tr><td class="use-num">②</td><td><ruby>対象<rt>たいしょう</rt></ruby> object of feelings / abilities<br><span style="color:var(--lgray);font-size:11px;">"like / good at ~"</span></td><td class="use-lesson">L7</td><td style="font-family:monospace;"><ruby>りょうり<rt></rt></ruby><strong>が</strong> <ruby>好き<rt>すき</rt></ruby>です。<span style="color:var(--lgray);font-size:11px;"> (I like cooking.)</span></td></tr>
+        <tr><td class="use-num">③</td><td><ruby>逆接<rt>ぎゃくせつ</rt></ruby> "but" / however<br><span style="color:var(--lgray);font-size:11px;">connects two contrasting ideas</span></td><td class="use-lesson">L11</td><td style="font-family:monospace;"><ruby>日本語<rt>にほんご</rt></ruby>は <ruby>好き<rt>すき</rt></ruby>です<strong>が</strong>、むずかしいです。<span style="color:var(--lgray);font-size:11px;"> (I like Japanese, but it is difficult.)</span></td></tr>
+        <tr><td class="use-num">④</td><td><ruby>描写<rt>びょうしゃ</rt></ruby> describing a scene<br><span style="color:var(--lgray);font-size:11px;">"it is raining / ~ is happening"</span></td><td class="use-lesson">L17</td><td style="font-family:monospace;"><ruby>雨<rt>あめ</rt></ruby><strong>が</strong> ふっています。<span style="color:var(--lgray);font-size:11px;"> (It is raining.)</span></td></tr>
+      </tbody>
+    </table>
+
+    <h3>① <ruby>主語<rt>しゅご</rt></ruby> Subject marker <span class="badge today">L8</span></h3>
+    <div class="logic-box">
+      <p><strong>「が」</strong> marks the <strong>subject</strong> — often used with あります／います to say something exists.</p>
+      <p class="ja">→ <ruby>主語<rt>しゅご</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>します。あります・いますとよく<ruby>使<rt>つか</rt></ruby>います。(Marks the subject; common with あります／います.)</p>
+    </div>
+    <div class="structure">
+      <div>N[<ruby>場所<rt>ばしょ</rt></ruby>] + に + N[<ruby>物<rt>もの</rt></ruby>] + <strong>が</strong> + あります</div>
+      <div>N[<ruby>場所<rt>ばしょ</rt></ruby>] + に + N[<ruby>人<rt>ひと</rt></ruby>] + <strong>が</strong> + います</div>
+    </div>
+    <div class="legend">N = noun（<ruby>名詞<rt>めいし</rt></ruby>）</div>
+
+    <h3>② <ruby>対象<rt>たいしょう</rt></ruby> Object of feelings / abilities <span class="badge">L7</span></h3>
+    <div class="logic-box">
+      <p><strong>「が」</strong> is used with adjectives of <strong>feelings and abilities</strong> (すき、きらい、じょうず、ほしい…).</p>
+      <p class="ja">→ <ruby>好き<rt>すき</rt></ruby>・きらい・じょうず・ほしい などの<ruby>感情<rt>かんじょう</rt></ruby>・<ruby>能力<rt>のうりょく</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>語<rt>ご</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>使<rt>つか</rt></ruby>います。</p>
+      <p style="margin-top:8px;font-size:14px;"><strong>Why が and not を?</strong> These words (すき・きらい・じょうず…) are <strong>adjectives</strong>, not verbs. In Japanese, adjectives use が for their object, not を.<br>
+      <span style="color:var(--gray);font-size:12px;">→ なぜ「を」ではなく「が」か？すき・きらい・じょうずは<ruby>形容詞<rt>けいようし</rt></ruby>（<ruby>動詞<rt>どうし</rt></ruby>ではない）。<ruby>日本語<rt>にほんご</rt></ruby>では<ruby>形容詞<rt>けいようし</rt></ruby>の<ruby>対象<rt>たいしょう</rt></ruby>には「を」ではなく「が」を<ruby>使<rt>つか</rt></ruby>います。</span></p>
+      <table class="form-table" style="margin-top:6px;">
+        <thead><tr><th><ruby>語<rt>ご</rt></ruby> Word</th><th><ruby>品詞<rt>ひんし</rt></ruby> Type</th><th><ruby>助詞<rt>じょし</rt></ruby></th><th><ruby>例<rt>れい</rt></ruby> Example</th></tr></thead>
+        <tbody>
+          <tr><td>すき・きらい・じょうず・へた</td><td>ナ<ruby>形容詞<rt>けいようし</rt></ruby></td><td class="form-ok"><strong>が</strong></td><td style="font-family:monospace;"><ruby>りょうり<rt></rt></ruby><strong>が</strong> すきです。<span style="color:var(--lgray);font-size:11px;"> (I like cooking.)</span></td></tr>
+          <tr><td>ほしい</td><td>イ<ruby>形容詞<rt>けいようし</rt></ruby></td><td class="form-ok"><strong>が</strong></td><td style="font-family:monospace;">くるま<strong>が</strong> ほしいです。<span style="color:var(--lgray);font-size:11px;"> (I want a car.)</span></td></tr>
+          <tr><td>たべる・みる・する（<ruby>動詞<rt>どうし</rt></ruby>）</td><td><ruby>動詞<rt>どうし</rt></ruby></td><td class="form-ok"><strong>を</strong></td><td style="font-family:monospace;"><ruby>りょうり<rt></rt></ruby><strong>を</strong> たべます。<span style="color:var(--lgray);font-size:11px;"> (I eat food.)</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="structure"><div>N + <strong>が</strong> + <ruby>好き<rt>すき</rt></ruby>です ／ <ruby>好き<rt>すき</rt></ruby>じゃありません</div></div>
+    <div class="legend">N = noun（<ruby>名詞<rt>めいし</rt></ruby>）</div>
+
+    <h3>③ <ruby>逆接<rt>ぎゃくせつ</rt></ruby> "But" <span class="badge">L11</span></h3>
+    <div class="logic-box">
+      <p><strong>「が」</strong> at the end of a clause means <strong>"but"</strong> — it connects two contrasting ideas.</p>
+      <p class="ja">→ <ruby>文<rt>ぶん</rt></ruby>の<ruby>終<rt>お</rt></ruby>わりにつけて「でも」と<ruby>同じ<rt>おなじ</rt></ruby><ruby>意味<rt>いみ</rt></ruby>。<ruby>二<rt>ふた</rt></ruby>つの<ruby>対照的<rt>たいしょうてき</rt></ruby>な<ruby>内容<rt>ないよう</rt></ruby>をつなぎます。(Connects two contrasting ideas.)</p>
+      <p style="margin-top:8px;font-size:14px;"><strong>What comes before が?</strong> 「が」always follows a <strong>complete predicate</strong> — the form depends on what ends the first sentence.<br>
+      <span style="color:var(--gray);font-size:12px;">→「が」の<ruby>前<rt>まえ</rt></ruby>には<ruby>文<rt>ぶん</rt></ruby>の<ruby>述語<rt>じゅつご</rt></ruby>が<ruby>来<rt>き</rt></ruby>ます。<ruby>品詞<rt>ひんし</rt></ruby>によって<ruby>形<rt>かたち</rt></ruby>が<ruby>変<rt>か</rt></ruby>わります。</span></p>
+      <table class="form-table" style="margin-top:6px;">
+        <thead><tr><th><ruby>前<rt>まえ</rt></ruby>の<ruby>品詞<rt>ひんし</rt></ruby></th><th><ruby>形<rt>かたち</rt></ruby> Form</th><th><ruby>例<rt>れい</rt></ruby> Example</th></tr></thead>
+        <tbody>
+          <tr><td><ruby>動詞<rt>どうし</rt></ruby> verb</td><td class="form-ok">Vます + が</td><td style="font-family:monospace;"><ruby>日本語<rt>にほんご</rt></ruby>を べんきょうします<strong>が</strong>、むずかしいです。<span style="color:var(--lgray);font-size:11px;"> (I study Japanese, but it is hard.)</span></td></tr>
+          <tr><td>イ<ruby>形容詞<rt>けいようし</rt></ruby></td><td class="form-ok">Aい + です + が</td><td style="font-family:monospace;"><ruby>日本語<rt>にほんご</rt></ruby>はおもしろいです<strong>が</strong>、むずかしいです。<span style="color:var(--lgray);font-size:11px;"> (Japanese is interesting, but hard.)</span></td></tr>
+          <tr><td>ナ<ruby>形容詞<rt>けいようし</rt></ruby></td><td class="form-ok">Naです + が</td><td style="font-family:monospace;"><ruby>日本語<rt>にほんご</rt></ruby>は <ruby>好き<rt>すき</rt></ruby>です<strong>が</strong>、むずかしいです。<span style="color:var(--lgray);font-size:11px;"> (I like Japanese, but it is hard.)</span></td></tr>
+          <tr><td><ruby>名詞<rt>めいし</rt></ruby> noun</td><td class="form-ok">Nです + が</td><td style="font-family:monospace;"><ruby>学生<rt>がくせい</rt></ruby>です<strong>が</strong>、<ruby>働<rt>はたら</rt></ruby>いています。<span style="color:var(--lgray);font-size:11px;"> (I am a student, but I work.)</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="structure"><div>[sentence 1 + です／ます] + <strong>が</strong>、[sentence 2]</div></div>
+    <div class="example-box">
+      <div class="example-label">EXAMPLE ③</div>
+      <div class="example-line"><ruby>日本語<rt>にほんご</rt></ruby>は <ruby>好き<rt>すき</rt></ruby>です<strong>が</strong>、むずかしいです。</div>
+      <div class="example-line en">I like Japanese, but it is difficult.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     と
+══════════════════════════════════════ -->
+<div class="section" id="to">
+  <div class="section-header">と <span class="ja">to — complete list / together with &nbsp;<span class="badge today">L8</span></span></div>
+  <div class="section-body">
+    <table class="use-table">
+      <thead><tr><th class="use-num">#</th><th>Use <ruby>用法<rt>ようほう</rt></ruby></th><th class="use-lesson">Lesson</th><th>Example <ruby>例文<rt>れいぶん</rt></ruby></th></tr></thead>
+      <tbody>
+        <tr class="today-row"><td class="use-num">①</td><td><ruby>並列<rt>へいれつ</rt></ruby> complete list ("and")<br><span style="color:var(--lgray);font-size:11px;">lists ALL items — nothing left out</span></td><td class="use-lesson">L8</td><td style="font-family:monospace;"><ruby>本<rt>ほん</rt></ruby><strong>と</strong> ノートが あります。<span style="color:var(--lgray);font-size:11px;"> (There is a book AND a notebook.)</span></td></tr>
+        <tr><td class="use-num">②</td><td><ruby>共同<rt>きょうどう</rt></ruby> "together with"<br><span style="color:var(--lgray);font-size:11px;">"do ~ with ~"</span></td><td class="use-lesson">L11</td><td style="font-family:monospace;">ともだち<strong>と</strong> いきます。<span style="color:var(--lgray);font-size:11px;"> (I go with a friend.)</span></td></tr>
+      </tbody>
+    </table>
+
+    <h3>① <ruby>並列<rt>へいれつ</rt></ruby> Complete list <span class="badge today">L8</span></h3>
+    <div class="logic-box">
+      <p><strong>「と」</strong> connects nouns to make a <strong>complete list</strong> — all items are included.</p>
+      <p class="ja">→ <ruby>名詞<rt>めいし</rt></ruby>をつないで<ruby>完全<rt>かんぜん</rt></ruby>なリストを<ruby>作<rt>つく</rt></ruby>ります。<ruby>全部<rt>ぜんぶ</rt></ruby>の<ruby>物<rt>もの</rt></ruby>が<ruby>入<rt>はい</rt></ruby>っています。(Lists ALL items — nothing is left out.)</p>
+    </div>
+    <div class="structure"><div>N1 + <strong>と</strong> + N2 (+ <strong>と</strong> + N3…)</div></div>
+    <div class="legend">N = noun（<ruby>名詞<rt>めいし</rt></ruby>）</div>
+    <div class="check-pair">
+      <div class="check-row">
+        <span class="check-mark ok">○</span>
+        <span class="check-text"><ruby>本<rt>ほん</rt></ruby>と ノートが あります。</span>
+        <span class="check-reason">Complete list — only these two items exist here.<br>→ <ruby>完全<rt>かんぜん</rt></ruby>なリスト — この2つだけ。(A book and a notebook — that's all.)</span>
+      </div>
+      <div class="check-row">
+        <span class="check-mark ok">○</span>
+        <span class="check-text"><ruby>本<rt>ほん</rt></ruby>や ノートが あります。</span>
+        <span class="check-reason">Partial list (や) — there may be other items too.<br>→ <ruby>例示<rt>れいじ</rt></ruby>（や）— ほかにも<ruby>物<rt>もの</rt></ruby>があるかもしれない。(Books, notebooks, and things like that.)</span>
+      </div>
+    </div>
+
+    <h3>② <ruby>共同<rt>きょうどう</rt></ruby> Together with <span class="badge">L11</span></h3>
+    <div class="logic-box">
+      <p><strong>「と」</strong> shows who you do something <strong>together with</strong>.</p>
+      <p class="ja">→ <ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>行動<rt>こうどう</rt></ruby>する<ruby>相手<rt>あいて</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>します。(Shows the person you do something with.)</p>
+    </div>
+    <div class="structure"><div>N[<ruby>person<rt>ひと</rt></ruby>] + <strong>と</strong> + Verb</div></div>
+    <div class="legend">N = noun（<ruby>名詞<rt>めいし</rt></ruby>）　V = verb（<ruby>動詞<rt>どうし</rt></ruby>）</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     から
+══════════════════════════════════════ -->
+<div class="section" id="kara">
+  <div class="section-header">から <span class="ja">kara — starting point / reason &nbsp;<span class="badge today">L5</span></span></div>
+  <div class="section-body">
+    <table class="use-table">
+      <thead><tr><th class="use-num">#</th><th>Use <ruby>用法<rt>ようほう</rt></ruby></th><th class="use-lesson">Lesson</th><th>Example <ruby>例文<rt>れいぶん</rt></ruby></th></tr></thead>
+      <tbody>
+        <tr class="today-row"><td class="use-num">①</td><td><ruby>起点<rt>きてん</rt></ruby> starting point ("from")<br><span style="color:var(--lgray);font-size:11px;">time or place</span></td><td class="use-lesson">L5</td><td style="font-family:monospace;">9<ruby>時<rt>じ</rt></ruby><strong>から</strong> <ruby>授業<rt>じゅぎょう</rt></ruby>が あります。<span style="color:var(--lgray);font-size:11px;"> (Class starts from 9.)</span></td></tr>
+        <tr><td class="use-num">②</td><td><ruby>理由<rt>りゆう</rt></ruby> reason ("because")<br><span style="color:var(--lgray);font-size:11px;">"…because ~"</span></td><td class="use-lesson">L19</td><td style="font-family:monospace;"><ruby>雨<rt>あめ</rt></ruby>だ<strong>から</strong>、いきません。<span style="color:var(--lgray);font-size:11px;"> (Because it is raining, I won't go.)</span></td></tr>
+      </tbody>
+    </table>
+
+    <h3>① <ruby>起点<rt>きてん</rt></ruby> Starting point ("from") <span class="badge today">L5</span></h3>
+    <div class="logic-box">
+      <p><strong>「から」</strong> means <strong>"from"</strong> — a starting point in time or place. Often used with「まで」(until / to).</p>
+      <p class="ja">→ <ruby>時間<rt>じかん</rt></ruby>や<ruby>場所<rt>ばしょ</rt></ruby>の<ruby>出発点<rt>しゅっぱつてん</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>します。「まで」とよく<ruby>使<rt>つか</rt></ruby>います。("From ~" — start point of time or place.)</p>
+    </div>
+    <div class="structure">
+      <div>N[<ruby>時間<rt>じかん</rt></ruby>/<ruby>場所<rt>ばしょ</rt></ruby>] + <strong>から</strong> (+ N + まで)</div>
+    </div>
+    <div class="legend">N = noun（<ruby>名詞<rt>めいし</rt></ruby>）</div>
+    <div class="example-box">
+      <div class="example-label">EXAMPLE ①</div>
+      <div class="example-line">うち<strong>から</strong> <ruby>会社<rt>かいしゃ</rt></ruby>まで でんしゃで いきます。</div>
+      <div class="example-line en">I go from home to the office by train.</div>
+      <div class="example-line blank"></div>
+      <div class="example-line">8<ruby>時<rt>じ</rt></ruby><strong>から</strong> 10<ruby>時<rt>じ</rt></ruby>まで べんきょうします。</div>
+      <div class="example-line en">I study from 8 to 10 o'clock.</div>
+    </div>
+
+    <h3>② <ruby>理由<rt>りゆう</rt></ruby> Reason ("because") <span class="badge">L19</span></h3>
+    <div class="logic-box">
+      <p><strong>「から」</strong> at the end of a clause means <strong>"because"</strong>.</p>
+      <p class="ja">→ <ruby>文<rt>ぶん</rt></ruby>の<ruby>終<rt>お</rt></ruby>わりにつけて<ruby>理由<rt>りゆう</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>します。「なぜなら〜だから」の「から」。("Because ~" — gives the reason.)</p>
+      <p style="margin-top:8px;font-size:14px;"><strong>What comes before から?</strong> The form changes depending on the type of word before it.<br>
+      <span style="color:var(--gray);font-size:12px;">→「から」の<ruby>前<rt>まえ</rt></ruby>の<ruby>品詞<rt>ひんし</rt></ruby>によって<ruby>形<rt>かたち</rt></ruby>が<ruby>変<rt>か</rt></ruby>わります。</span></p>
+      <table class="form-table" style="margin-top:6px;">
+        <thead><tr><th><ruby>前<rt>まえ</rt></ruby>の<ruby>品詞<rt>ひんし</rt></ruby></th><th><ruby>形<rt>かたち</rt></ruby> Form</th><th><ruby>例<rt>れい</rt></ruby> Example</th></tr></thead>
+        <tbody>
+          <tr><td><ruby>動詞<rt>どうし</rt></ruby> verb</td><td class="form-ok">Vます + から</td><td style="font-family:monospace;"><ruby>雨<rt>あめ</rt></ruby>が ふります<strong>から</strong>、いきません。<span style="color:var(--lgray);font-size:11px;"> (Because it will rain, I won't go.)</span></td></tr>
+          <tr><td>イ<ruby>形容詞<rt>けいようし</rt></ruby></td><td class="form-ok">Aい + から（だ<ruby>不要<rt>ふよう</rt></ruby>）</td><td style="font-family:monospace;"><ruby>寒い<rt>さむい</rt></ruby><strong>から</strong>、うちに います。<span style="color:var(--lgray);font-size:11px;"> (Because it is cold, I stay home.)</span></td></tr>
+          <tr><td>ナ<ruby>形容詞<rt>けいようし</rt></ruby></td><td class="form-ok">Na + <span style="color:var(--red);font-weight:700;">だ</span> + から</td><td style="font-family:monospace;"><ruby>静か<rt>しずか</rt></ruby><span style="color:var(--red);font-weight:700;">だ</span><strong>から</strong>、すきです。<span style="color:var(--lgray);font-size:11px;"> (Because it is quiet, I like it.)</span></td></tr>
+          <tr><td><ruby>名詞<rt>めいし</rt></ruby> noun</td><td class="form-ok">N + <span style="color:var(--red);font-weight:700;">だ</span> + から</td><td style="font-family:monospace;"><ruby>雨<rt>あめ</rt></ruby><span style="color:var(--red);font-weight:700;">だ</span><strong>から</strong>、いきません。<span style="color:var(--lgray);font-size:11px;"> (Because it is rain = because it is raining, I won't go.)</span></td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:8px;font-size:13px;color:var(--red);">⚠️ 「<ruby>雨<rt>あめ</rt></ruby>から」is wrong — nouns and na-adjectives need「だ」before「から」.<br>
+      <span style="color:var(--gray);">→「<ruby>雨<rt>あめ</rt></ruby>から」は<ruby>誤り<rt>あやま</rt></ruby>。<ruby>名詞<rt>めいし</rt></ruby>とナ<ruby>形容詞<rt>けいようし</rt></ruby>の<ruby>後<rt>あと</rt></ruby>には「だ」が<ruby>必要<rt>ひつよう</rt></ruby>です。</span></p>
+    </div>
+    <div class="structure"><div>[<ruby>reason<rt>りゆう</rt></ruby>] + <strong>から</strong>、[<ruby>result<rt>けっか</rt></ruby>]</div></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     へ / も / の / や
+══════════════════════════════════════ -->
+<div class="section" id="e">
+  <div class="section-header">へ <span class="ja">e — direction / destination &nbsp;<span class="badge today">L5</span></span></div>
+  <div class="section-body">
+    <div class="logic-box">
+      <p><strong>「へ」</strong> shows the <strong>direction or destination</strong> of movement. Can also use に in the same way.</p>
+      <p class="ja">→ <ruby>移動<rt>いどう</rt></ruby>の<ruby>方向<rt>ほうこう</rt></ruby>や<ruby>目的地<rt>もくてきち</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>します。「に」でも<ruby>同じ<rt>おなじ</rt></ruby><ruby>意味<rt>いみ</rt></ruby>になります。(Shows direction / destination. に can also be used.)</p>
+      <p style="margin-top:6px;font-size:14px;">⚠️ 「へ」is written as へ but <strong>pronounced "e"</strong>.<br>
+      <span style="color:var(--gray);font-size:12px;">→ 「へ」は「え」と<ruby>発音<rt>はつおん</rt></ruby>します。</span></p>
+    </div>
+    <div class="structure"><div>N[<ruby>場所<rt>ばしょ</rt></ruby>] + <strong>へ</strong> + いきます／きます／かえります</div></div>
+    <div class="legend">N = noun（<ruby>名詞<rt>めいし</rt></ruby>）</div>
+    <div class="check-pair">
+      <div class="check-row">
+        <span class="check-mark ok">○</span>
+        <span class="check-text">こうえんへ いきます。</span>
+        <span class="check-reason">Destination + へ + movement verb.<br>→ <ruby>目的地<rt>もくてきち</rt></ruby>＋へ＋<ruby>移動動詞<rt>いどうどうし</rt></ruby>。(I go to the park.)</span>
+      </div>
+      <div class="check-row">
+        <span class="check-mark ok">○</span>
+        <span class="check-text">こうえんに いきます。</span>
+        <span class="check-reason">に can replace へ with movement verbs — both are correct.<br>→ <ruby>移動動詞<rt>いどうどうし</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>なら「に」でも<ruby>正しい<rt>ただしい</rt></ruby>。</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="mo">
+  <div class="section-header">も <span class="ja">mo — also / too &nbsp;<span class="badge today">L3</span></span></div>
+  <div class="section-body">
+    <div class="logic-box">
+      <p><strong>「も」</strong> means <strong>"also / too"</strong> — it replaces は or が to add something to what was already said.</p>
+      <p class="ja">→ 「〜も」は「〜も<ruby>同様<rt>どうよう</rt></ruby>に〜だ」という<ruby>意味<rt>いみ</rt></ruby>。「は」や「が」の<ruby>代<rt>か</rt></ruby>わりに<ruby>使<rt>つか</rt></ruby>います。("~ also / ~ too" — replaces は or が.)</p>
+    </div>
+    <div class="structure"><div>N + <strong>も</strong> + … です／Verb</div></div>
+    <div class="legend">N = noun（<ruby>名詞<rt>めいし</rt></ruby>）</div>
+    <div class="example-box">
+      <div class="example-label">EXAMPLE</div>
+      <div class="example-line">A：「<ruby>田中<rt>たなか</rt></ruby>さんは <ruby>学生<rt>がくせい</rt></ruby>です。」</div>
+      <div class="example-line en">A: "Tanaka-san is a student."</div>
+      <div class="example-line blank"></div>
+      <div class="example-line">B：「<ruby>私<rt>わたし</rt></ruby><strong>も</strong> <ruby>学生<rt>がくせい</rt></ruby>です。」</div>
+      <div class="example-line en">B: "I am also a student." (も replaces は)</div>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="no">
+  <div class="section-header">の <span class="ja">no — possession / connection &nbsp;<span class="badge today">L2</span></span></div>
+  <div class="section-body">
+    <div class="logic-box">
+      <p><strong>「の」</strong> connects two nouns to show <strong>possession or relationship</strong>.</p>
+      <p class="ja">→ <ruby>名詞<rt>めいし</rt></ruby>と<ruby>名詞<rt>めいし</rt></ruby>をつないで<ruby>所有<rt>しょゆう</rt></ruby>や<ruby>関係<rt>かんけい</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>します。(Connects nouns to show possession or relationship.)</p>
+    </div>
+    <div class="structure"><div>N1 + <strong>の</strong> + N2　→ "N1's N2" or "N2 of N1"</div></div>
+    <div class="legend">N = noun（<ruby>名詞<rt>めいし</rt></ruby>）</div>
+    <div class="example-box">
+      <div class="example-label">EXAMPLE</div>
+      <div class="example-line"><ruby>私<rt>わたし</rt></ruby><strong>の</strong> <ruby>本<rt>ほん</rt></ruby>です。</div>
+      <div class="example-line en">It is my book. (私の = my)</div>
+      <div class="example-line blank"></div>
+      <div class="example-line"><ruby>日本語<rt>にほんご</rt></ruby><strong>の</strong> <ruby>先生<rt>せんせい</rt></ruby>です。</div>
+      <div class="example-line en">It is a Japanese language teacher. (の connects the two nouns)</div>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="ya">
+  <div class="section-header">や <span class="ja">ya — partial list ("things like") &nbsp;<span class="badge today">L8</span></span></div>
+  <div class="section-body">
+    <div class="logic-box">
+      <p><strong>「や」</strong> lists some examples — <strong>other items may also exist</strong>. Different from と (complete list).</p>
+      <p class="ja">→ <ruby>一部<rt>いちぶ</rt></ruby>の<ruby>例<rt>れい</rt></ruby>を<ruby>挙<rt>あ</rt></ruby>げます。ほかにも<ruby>物<rt>もの</rt></ruby>がある<ruby>可能性<rt>かのうせい</rt></ruby>があります。「と」との<ruby>違い<rt>ちがい</rt></ruby>は、「と」は<ruby>全部<rt>ぜんぶ</rt></ruby>、「や」は<ruby>一部<rt>いちぶ</rt></ruby>。(Partial list — other items may exist too.)</p>
+    </div>
+    <div class="structure"><div>N1 + <strong>や</strong> + N2（など）</div></div>
+    <div class="legend">N = noun（<ruby>名詞<rt>めいし</rt></ruby>）</div>
+    <div class="check-pair">
+      <div class="check-row">
+        <span class="check-mark ok">○</span>
+        <span class="check-text"><ruby>本<rt>ほん</rt></ruby><strong>と</strong> ノートが あります。</span>
+        <span class="check-reason">と = complete list — ONLY a book and a notebook here.<br>→ <ruby>完全<rt>かんぜん</rt></ruby>なリスト。この2つだけ。</span>
+      </div>
+      <div class="check-row">
+        <span class="check-mark ok">○</span>
+        <span class="check-text"><ruby>本<rt>ほん</rt></ruby><strong>や</strong> ノートなど が あります。</span>
+        <span class="check-reason">や = partial list — books, notebooks, and possibly other things.<br>→ <ruby>例示<rt>れいじ</rt></ruby>。ほかにも<ruby>物<rt>もの</rt></ruby>があるかもしれない。</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     まとめ
+══════════════════════════════════════ -->
+<div class="section" id="summary">
+  <div class="section-body">
+    <h2>まとめ <span class="ja">Summary — Quick Reference</span></h2>
+    <table class="overview-table">
+      <thead>
+        <tr>
+          <th style="width:50px;"><ruby>助詞<rt>じょし</rt></ruby></th>
+          <th style="width:60px;">Lesson</th>
+          <th style="width:200px;">Key meaning <ruby>意味<rt>いみ</rt></ruby></th>
+          <th><ruby>例<rt>れい</rt></ruby> Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="font-size:14px;font-weight:900;text-align:center;white-space:nowrap;">は①</td><td>L1</td><td>topic marker <ruby>主題<rt>しゅだい</rt></ruby></td><td style="font-family:monospace;font-size:13px;"><ruby>私<rt>わたし</rt></ruby><strong>は</strong> <ruby>学生<rt>がくせい</rt></ruby>です。<span style="color:var(--lgray);font-size:11px;"> (I am a student.)</span></td></tr>
+        <tr><td style="font-size:14px;font-weight:900;text-align:center;white-space:nowrap;">は②</td><td>L17</td><td>contrast <ruby>対比<rt>たいひ</rt></ruby></td><td style="font-family:monospace;font-size:13px;">しゅくだい<strong>は</strong> あした。<span style="color:var(--lgray);font-size:11px;"> (Homework — tomorrow.)</span></td></tr>
+        <tr style="border-top:2px solid var(--border);"><td style="font-size:14px;font-weight:900;text-align:center;white-space:nowrap;">を①</td><td>L4</td><td>object marker <ruby>目的語<rt>もくてきご</rt></ruby></td><td style="font-family:monospace;font-size:13px;">テレビ<strong>を</strong> <ruby>見<rt>み</rt></ruby>ます。<span style="color:var(--lgray);font-size:11px;"> (I watch TV.)</span></td></tr>
+        <tr><td style="font-size:14px;font-weight:900;text-align:center;white-space:nowrap;">を②</td><td>L10</td><td>leaving <ruby>離点<rt>りてん</rt></ruby></td><td style="font-family:monospace;font-size:13px;">バス<strong>を</strong> おります。<span style="color:var(--lgray);font-size:11px;"> (I get off the bus.)</span></td></tr>
+        <tr><td style="font-size:14px;font-weight:900;text-align:center;white-space:nowrap;">を③</td><td>L10</td><td>path <ruby>経路<rt>けいろ</rt></ruby></td><td style="font-family:monospace;font-size:13px;">こうえん<strong>を</strong> あるきます。<span style="color:var(--lgray);font-size:11px;"> (I walk through the park.)</span></td></tr>
+        <tr style="border-top:2px solid var(--border);"><td style="font-size:14px;font-weight:900;text-align:center;white-space:nowrap;">に①</td><td>L5</td><td>time <ruby>時<rt>とき</rt></ruby></td><td style="font-family:monospace;font-size:13px;">6<ruby>時<rt>じ</rt></ruby><strong>に</strong> おきます。<span style="color:var(--lgray);font-size:11px;"> (at 6)</span></td></tr>
+        <tr><td style="font-size:14px;font-weight:900;text-align:center;white-space:nowrap;">に②</td><td>L7</td><td>target <ruby>対象<rt>たいしょう</rt></ruby></td><td style="font-family:monospace;font-size:13px;"><ruby>田中<rt>たなか</rt></ruby>さん<strong>に</strong> あいます。<span style="color:var(--lgray);font-size:11px;"> (I meet Tanaka.)</span></td></tr>
+        <tr><td style="font-size:14px;font-weight:900;text-align:center;white-space:nowrap;">に③</td><td>L8</td><td>location of existence <ruby>存在<rt>そんざい</rt></ruby>の<ruby>場所<rt>ばしょ</rt></ruby></td><td style="font-family:monospace;font-size:13px;"><ruby>机<rt>つくえ</rt></ruby><strong>に</strong> <ruby>本<rt>ほん</rt></ruby>があります。<span style="color:var(--lgray);font-size:11px;"> (book on desk)</span></td></tr>
+        <tr><td style="font-size:14px;font-weight:900;text-align:center;white-space:nowrap;">に④</td><td>L9</td><td>purpose <ruby>目的<rt>もくてき</rt></ruby></td><td style="font-family:monospace;font-size:13px;">かいもの<strong>に</strong> いきます。<span style="color:var(--lgray);font-size:11px;"> (go shopping)</span></td></tr>
+        <tr><td style="font-size:14px;font-weight:900;text-align:center;white-space:nowrap;">に⑤</td><td>L10</td><td>destination <ruby>着点<rt>ちゃくてん</rt></ruby></td><td style="font-family:monospace;font-size:13px;"><ruby>東京<rt>とうきょう</rt></ruby><strong>に</strong> つきました。<span style="color:var(--lgray);font-size:11px;"> (arrived in Tokyo)</span></td></tr>
+        <tr><td style="font-size:14px;font-weight:900;text-align:center;white-space:nowrap;">に⑥</td><td>L14</td><td>place to put <ruby>置く場所<rt>おくばしょ</rt></ruby></td><td style="font-family:monospace;font-size:13px;"><ruby>机<rt>つくえ</rt></ruby><strong>に</strong> おきます。<span style="color:var(--lgray);font-size:11px;"> (put on desk)</span></td></tr>
+        <tr style="border-top:2px solid var(--border);"><td style="font-size:14px;font-weight:900;text-align:center;white-space:nowrap;">で①</td><td>L4</td><td>place of action <ruby>動作<rt>どうさ</rt></ruby>の<ruby>場所<rt>ばしょ</rt></ruby></td><td style="font-family:monospace;font-size:13px;">としょかん<strong>で</strong> <ruby>読<rt>よ</rt></ruby>みます。<span style="color:var(--lgray);font-size:11px;"> (read at library)</span></td></tr>
+        <tr><td style="font-size:14px;font-weight:900;text-align:center;white-space:nowrap;">で②</td><td>L5</td><td>means <ruby>手段<rt>しゅだん</rt></ruby></td><td style="font-family:monospace;font-size:13px;">バス<strong>で</strong> いきます。<span style="color:var(--lgray);font-size:11px;"> (by bus)</span></td></tr>
+        <tr><td style="font-size:14px;font-weight:900;text-align:center;white-space:nowrap;">で③</td><td>L19</td><td>total / group <ruby>範囲<rt>はんい</rt></ruby></td><td style="font-family:monospace;font-size:13px;">3<ruby>人<rt>にん</rt></ruby><strong>で</strong> <ruby>食<rt>た</rt></ruby>べました。<span style="color:var(--lgray);font-size:11px;"> (the 3 of us)</span></td></tr>
+        <tr style="border-top:2px solid var(--border);"><td style="font-size:14px;font-weight:900;text-align:center;white-space:nowrap;">が①</td><td>L8</td><td>subject <ruby>主語<rt>しゅご</rt></ruby></td><td style="font-family:monospace;font-size:13px;">パソコン<strong>が</strong> あります。<span style="color:var(--lgray);font-size:11px;"> (there is a PC)</span></td></tr>
+        <tr><td style="font-size:14px;font-weight:900;text-align:center;white-space:nowrap;">が②</td><td>L7</td><td>feelings / abilities <ruby>対象<rt>たいしょう</rt></ruby></td><td style="font-family:monospace;font-size:13px;"><ruby>りょうり<rt></rt></ruby><strong>が</strong> <ruby>好き<rt>すき</rt></ruby>です。<span style="color:var(--lgray);font-size:11px;"> (like cooking)</span></td></tr>
+        <tr><td style="font-size:14px;font-weight:900;text-align:center;white-space:nowrap;">が③</td><td>L11</td><td>"but" <ruby>逆接<rt>ぎゃくせつ</rt></ruby></td><td style="font-family:monospace;font-size:13px;"><ruby>好き<rt>すき</rt></ruby>です<strong>が</strong>、むずかしい。<span style="color:var(--lgray);font-size:11px;"> (like, but difficult)</span></td></tr>
+        <tr><td style="font-size:14px;font-weight:900;text-align:center;white-space:nowrap;">が④</td><td>L17</td><td>scene <ruby>描写<rt>びょうしゃ</rt></ruby></td><td style="font-family:monospace;font-size:13px;"><ruby>雨<rt>あめ</rt></ruby><strong>が</strong> ふっています。<span style="color:var(--lgray);font-size:11px;"> (it is raining)</span></td></tr>
+        <tr style="border-top:2px solid var(--border);"><td style="font-size:14px;font-weight:900;text-align:center;white-space:nowrap;">と①</td><td>L8</td><td>complete list <ruby>並列<rt>へいれつ</rt></ruby></td><td style="font-family:monospace;font-size:13px;"><ruby>本<rt>ほん</rt></ruby><strong>と</strong> ノート。<span style="color:var(--lgray);font-size:11px;"> (book AND notebook — all)</span></td></tr>
+        <tr><td style="font-size:14px;font-weight:900;text-align:center;white-space:nowrap;">と②</td><td>L11</td><td>together with <ruby>共同<rt>きょうどう</rt></ruby></td><td style="font-family:monospace;font-size:13px;">ともだち<strong>と</strong> いきます。<span style="color:var(--lgray);font-size:11px;"> (with a friend)</span></td></tr>
+        <tr style="border-top:2px solid var(--border);"><td style="font-size:14px;font-weight:900;text-align:center;white-space:nowrap;">から①</td><td>L5</td><td>from <ruby>起点<rt>きてん</rt></ruby></td><td style="font-family:monospace;font-size:13px;">9<ruby>時<rt>じ</rt></ruby><strong>から</strong>。<span style="color:var(--lgray);font-size:11px;"> (from 9 o'clock)</span></td></tr>
+        <tr><td style="font-size:14px;font-weight:900;text-align:center;white-space:nowrap;">から②</td><td>L19</td><td>because <ruby>理由<rt>りゆう</rt></ruby></td><td style="font-family:monospace;font-size:13px;"><ruby>雨<rt>あめ</rt></ruby>だ<strong>から</strong>、いかない。<span style="color:var(--lgray);font-size:11px;"> (because it rains)</span></td></tr>
+        <tr style="border-top:2px solid var(--border);"><td style="font-size:14px;font-weight:900;text-align:center;white-space:nowrap;">へ</td><td>L5</td><td>direction <ruby>方向<rt>ほうこう</rt></ruby></td><td style="font-family:monospace;font-size:13px;">こうえん<strong>へ</strong> いきます。<span style="color:var(--lgray);font-size:11px;"> (go toward park)</span></td></tr>
+        <tr style="border-top:2px solid var(--border);"><td style="font-size:14px;font-weight:900;text-align:center;white-space:nowrap;">も</td><td>L3</td><td>also / too <ruby>同様<rt>どうよう</rt></ruby></td><td style="font-family:monospace;font-size:13px;"><ruby>私<rt>わたし</rt></ruby><strong>も</strong> <ruby>学生<rt>がくせい</rt></ruby>です。<span style="color:var(--lgray);font-size:11px;"> (I am also a student.)</span></td></tr>
+        <tr style="border-top:2px solid var(--border);"><td style="font-size:14px;font-weight:900;text-align:center;white-space:nowrap;">の</td><td>L2</td><td>possession <ruby>所有<rt>しょゆう</rt></ruby></td><td style="font-family:monospace;font-size:13px;"><ruby>私<rt>わたし</rt></ruby><strong>の</strong> <ruby>本<rt>ほん</rt></ruby>。<span style="color:var(--lgray);font-size:11px;"> (my book)</span></td></tr>
+        <tr style="border-top:2px solid var(--border);"><td style="font-size:14px;font-weight:900;text-align:center;white-space:nowrap;">や</td><td>L8</td><td>partial list <ruby>例示<rt>れいじ</rt></ruby></td><td style="font-family:monospace;font-size:13px;"><ruby>本<rt>ほん</rt></ruby><strong>や</strong> ノートなど。<span style="color:var(--lgray);font-size:11px;"> (books, notebooks, etc.)</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <div class="note-label">📝 <ruby>紛<rt>まぎ</rt></ruby>らわしい<ruby>助詞<rt>じょし</rt></ruby> Easily confused particles</div>
+      <ul>
+        <li><strong>に vs で（<ruby>場所<rt>ばしょ</rt></ruby>）</strong>：に = where something EXISTS（あります／います）　で = where an ACTION happens
+          <div class="ja">→ に＝<ruby>存在<rt>そんざい</rt></ruby>の<ruby>場所<rt>ばしょ</rt></ruby>（あります・います）　で＝<ruby>動作<rt>どうさ</rt></ruby>の<ruby>場所<rt>ばしょ</rt></ruby></div>
+        </li>
+        <li><strong>と vs や</strong>：と = complete list（<ruby>全部<rt>ぜんぶ</rt></ruby>）　や = partial list（<ruby>一部<rt>いちぶ</rt></ruby>の<ruby>例<rt>れい</rt></ruby>）
+          <div class="ja">→ と＝<ruby>全部<rt>ぜんぶ</rt></ruby>のリスト　や＝<ruby>一部<rt>いちぶ</rt></ruby>の<ruby>例<rt>れい</rt></ruby>（ほかにもある）</div>
+        </li>
+        <li><strong>は vs が</strong>：は = topic（<ruby>主題<rt>しゅだい</rt></ruby>）　が = subject / existence（<ruby>主語<rt>しゅご</rt></ruby>・<ruby>存在<rt>そんざい</rt></ruby>）
+          <div class="ja">→ は＝<ruby>文<rt>ぶん</rt></ruby>の<ruby>主題<rt>しゅだい</rt></ruby>　が＝<ruby>主語<rt>しゅご</rt></ruby>・<ruby>存在<rt>そんざい</rt></ruby>の<ruby>主語<rt>しゅご</rt></ruby></div>
+        </li>
+        <li><strong>へ vs に（<ruby>目的地<rt>もくてきち</rt></ruby>）</strong>：both can show destination, but に emphasizes arrival, へ emphasizes direction.
+          <div class="ja">→ どちらも<ruby>使える<rt>つかえる</rt></ruby>が、に＝<ruby>到着<rt>とうちゃく</rt></ruby>、へ＝<ruby>方向<rt>ほうこう</rt></ruby>のニュアンス</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div><!-- /page -->
+</body>
+</html>
